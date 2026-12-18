@@ -21,13 +21,13 @@ import { useLanguage } from "@/context/LanguageContext";
 const CONTACT_INFO = {
   email: "khawlabd1212@gmail.com",
   location: { en: "Syria", ar: "سوريا" },
-  github: "https://github.com/khawla-dev",      // ← غيريه
+  github: "https://github.com/khawlabdawi",      // ← غيريه
   linkedin: "https://linkedin.com/in/khawla-dev", // ← غيريه
   whatsapp: "",                                  // ← اختياري
 };
 
 // ─────────────────────────────────────────────
-// أيقونات SVG (لأن lucide-react ما فيها Github/Linkedin)
+// أيقونات SVG
 // ─────────────────────────────────────────────
 function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -62,31 +62,42 @@ export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
+  // ═══════════════════════════════════════════════
+  // التحقق: الاسم أي شي، الإيميل اختياري، الرسالة 5+ أحرف
+  // ═══════════════════════════════════════════════
   const isValid =
-    form.name.trim().length > 1 &&
-    /\S+@\S+\.\S+/.test(form.email) &&
-    form.message.trim().length > 5;
+    form.name.trim().length >= 1 &&
+    form.message.trim().length >= 5 &&
+    (form.email === "" || /\S+@\S+\.\S+/.test(form.email));
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!isValid) return;
+
+    if (!isValid) {
+      setStatus("error");
+      setTimeout(() => setStatus("idle"), 4000);
+      return;
+    }
 
     setStatus("loading");
     try {
-      // ⚠️ استبدلي هالجزء بربط فعلي لباك-إند لاحقاً:
-      // const res = await fetch("/api/contact", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify(form),
-      // });
-      // if (!res.ok) throw new Error("Failed");
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
 
-      await new Promise((resolve) => setTimeout(resolve, 1200)); // مؤقت — احذفيه بعد الربط
+      if (!res.ok) throw new Error("Failed to send");
 
       setStatus("success");
       setForm({ name: "", email: "", message: "" });
-    } catch {
+
+      // إخفاء رسالة النجاح بعد 5 ثواني
+      setTimeout(() => setStatus("idle"), 5000);
+    } catch (error) {
+      console.error(error);
       setStatus("error");
+      setTimeout(() => setStatus("idle"), 5000);
     }
   }
 
@@ -213,8 +224,9 @@ export default function Contact() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8"
         >
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div className="sm:col-span-1">
+          <div className="space-y-5">
+            {/* الاسم */}
+            <div>
               <label className="mb-1.5 block text-xs text-white/50">
                 {t({ en: "Name", ar: "الاسم" })}
               </label>
@@ -230,23 +242,30 @@ export default function Contact() {
               />
             </div>
 
-            <div className="sm:col-span-1">
-              <label className="mb-1.5 block text-xs text-white/50">
-                {t({ en: "Email", ar: "الإيميل" })}
+            {/* الإيميل (اختياري) */}
+            <div>
+              <label className="mb-1.5 flex items-center gap-2 text-xs text-white/50">
+                <span>{t({ en: "Email", ar: "الإيميل" })}</span>
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/40">
+                  {t({ en: "Optional", ar: "اختياري" })}
+                </span>
               </label>
               <input
                 type="email"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="you@example.com"
-                required
+                placeholder={t({
+                  en: "you@example.com — only if you want a reply",
+                  ar: "you@example.com — فقط إذا بدك رد",
+                })}
                 className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white
                            placeholder:text-white/30 outline-none transition-colors duration-200 
                            focus:border-brand-500/60 focus:bg-white/[0.07]"
               />
             </div>
 
-            <div className="sm:col-span-2">
+            {/* الرسالة */}
+            <div>
               <label className="mb-1.5 block text-xs text-white/50">
                 {t({ en: "Message", ar: "الرسالة" })}
               </label>
@@ -268,7 +287,7 @@ export default function Contact() {
 
           <button
             type="submit"
-            disabled={!isValid || status === "loading"}
+            disabled={status === "loading"}
             className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3
                        text-sm font-medium text-white transition-all duration-200
                        hover:bg-brand-600 hover:scale-[1.02]
@@ -309,8 +328,8 @@ export default function Contact() {
             >
               <AlertCircle className="h-4 w-4" />
               {t({
-                en: "Something went wrong. Try emailing me directly.",
-                ar: "صار في خطأ. جربي تراسليني مباشرة عبر الإيميل.",
+                en: "Please fill the message (5+ chars) and use a valid email if provided.",
+                ar: "املأي الرسالة (5+ أحرف) واستخدمي إيميل صحيح إذا حطيتيه.",
               })}
             </motion.p>
           )}

@@ -1,4 +1,4 @@
-// src/components/Navbar.tsx
+﻿// src/components/Navbar.tsx
 
 "use client";
 
@@ -36,10 +36,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // إغلاق قائمة الموبايل عند تغيير الصفحة
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
 
   return (
     <>

@@ -15,7 +15,7 @@ export default function OrganizationJsonLd() {
       addressCountry: "SY",
     },
     sameAs: [
-      "https://github.com/khawla-dev",
+      "https://github.com/khawlabdawi",
       "https://linkedin.com/in/khawla-dev",
     ],
   };

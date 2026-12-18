@@ -38,7 +38,7 @@ function LinkedinIcon({ className = "h-4 w-4" }: { className?: string }) {
 
 // ⚠️ غيّري الروابط للروابط الحقيقية
 const SOCIALS = {
-  github: "https://github.com/khawla-dev",
+  github: "https://github.com/khawlabdawi",
   linkedin: "https://linkedin.com/in/khawla-dev",
   email: "khawlabd1212@gmail.com",
 };

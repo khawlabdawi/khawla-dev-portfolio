@@ -10,7 +10,7 @@ const PERSON_DATA = {
   description:
     "Fullstack Software Engineer specialized in PHP, Laravel, React, and Next.js. Building complete web applications from idea to deployment.",
   sameAs: [
-    "https://github.com/khawla-dev",
+    "https://github.com/khawlabdawi",
     "https://linkedin.com/in/khawla-dev",
   ],
   knowsAbout: [

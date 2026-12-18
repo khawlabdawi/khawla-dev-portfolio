@@ -85,7 +85,7 @@ export default function Hero() {
         {/* روابط التواصل */}
         <div className="flex gap-6 justify-center text-gray-400">
           <a
-            href="https://github.com/khawla-dev"
+            href="https://github.com/khawlabdawi"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-brand-500 transition-colors"
