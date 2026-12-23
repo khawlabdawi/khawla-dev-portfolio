@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" font-family="Consolas, monospace">
+<rect width="800" height="1000" fill="#060A12"/>
+<circle cx="400" cy="470" r="320" fill="#1E73B3" opacity="0.15"/>
+<rect x="70" y="290" width="660" height="390" rx="30" fill="#111827" stroke="#3D8DD0" stroke-width="6"/>
+<text x="400" y="385" font-size="34" fill="#649FC8" text-anchor="middle">git status</text>
+<text x="400" y="445" font-size="34" fill="#FFFFFF" text-anchor="middle">git add .</text>
+<text x="400" y="505" font-size="34" fill="#FFFFFF" text-anchor="middle">git commit -m "idea"</text>
+<text x="400" y="565" font-size="34" fill="#649FC8" text-anchor="middle">git push</text>
+<text x="400" y="930" font-size="34" fill="#8BB8D8" text-anchor="middle">khawla_dev</text>
+</svg>

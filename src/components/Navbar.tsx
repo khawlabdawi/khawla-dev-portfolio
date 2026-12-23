@@ -17,6 +17,7 @@ const NAV_LINKS = [
   { href: "/", en: "Home", ar: "الرئيسية" },
   { href: "/about", en: "About", ar: "من أنا" },
   { href: "/services", en: "Services", ar: "الخدمات" },
+  { href: "/shop", en: "Shop", ar: "\u0627\u0644\u0645\u062a\u062c\u0631" },
   { href: "/skills", en: "Skills", ar: "المهارات" },
   { href: "/projects", en: "Projects", ar: "المشاريع" },
   { href: "/contact", en: "Contact", ar: "تواصل" },
@@ -66,19 +67,19 @@ export default function Navbar() {
             <span className="relative h-8 w-8 overflow-hidden rounded-full ring-1 ring-white/15">
               <Image
                 src="/logo.png"
-                alt="Khawla Dev"
+                alt="khawla_dev"
                 fill
                 sizes="32px"
                 className="object-cover"
               />
             </span>
             <span className="hidden sm:block text-sm font-medium tracking-tight text-white">
-              khawla<span className="text-brand-400">.dev</span>
+              khawla<span className="text-brand-400">_dev</span>
             </span>
           </Link>
 
           {/* الروابط - Desktop */}
-          <ul className="relative hidden md:flex items-center gap-1">
+          <ul className="relative hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((link) => {
               const isActive = pathname === link.href;
               return (
@@ -130,7 +131,7 @@ export default function Navbar() {
           <button
             onClick={() => setMobileOpen((o) => !o)}
             aria-label="Toggle menu"
-            className="md:hidden ml-1 flex items-center justify-center rounded-full
+            className="lg:hidden ml-1 flex items-center justify-center rounded-full
                        border border-white/10 bg-white/5 p-2 text-white/80
                        transition-colors hover:bg-white/10 hover:text-white"
           >
@@ -150,7 +151,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25 }}
-              className="absolute top-full mt-3 md:hidden w-full max-w-sm"
+              className="absolute top-full mt-3 lg:hidden w-full max-w-sm"
             >
               <div className="rounded-3xl border border-white/10 bg-ink-950/90 backdrop-blur-xl p-3 shadow-2xl">
                 <ul className="flex flex-col gap-1">

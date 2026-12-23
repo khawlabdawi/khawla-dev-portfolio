@@ -1,8 +1,8 @@
-// src/components/Contact.tsx
+﻿// src/components/Contact.tsx
 
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useEffect, useState, FormEvent } from "react";
 import { motion } from "framer-motion";
 import {
   Mail,
@@ -62,6 +62,15 @@ export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
+  // Prefill the message from /contact?item=...
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const item = new URLSearchParams(window.location.search).get("item");
+      if (item) setForm((f) => ({ ...f, message: "\u0637\u0644\u0628 / Order: " + item + "\n" }));
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+
   // ═══════════════════════════════════════════════
   // التحقق: الاسم أي شي، الإيميل اختياري، الرسالة 5+ أحرف
   // ═══════════════════════════════════════════════
@@ -112,10 +121,10 @@ export default function Contact() {
         className="mx-auto mb-14 max-w-2xl text-center"
       >
         <span className="inline-block px-4 py-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 text-brand-400 text-xs font-mono mb-4">
-          {t({ en: "06 — Contact", ar: "٠٦ — تواصل" })}
+          {t({ en: "Contact", ar: "\u062a\u0648\u0627\u0635\u0644" })}
         </span>
         <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          {t({ en: "Let's build something together", ar: "يلا نبني إشي سوا" })}
+          {t({ en: "Let's build something together", ar: "\u062e\u0644\u064a\u0646\u0627 \u0646\u0628\u0646\u064a \u0634\u064a \u0633\u0648\u0627" })}
         </h2>
         <p className="mt-3 text-white/60">
           {t({
@@ -329,7 +338,7 @@ export default function Contact() {
               <AlertCircle className="h-4 w-4" />
               {t({
                 en: "Please fill the message (5+ chars) and use a valid email if provided.",
-                ar: "املأي الرسالة (5+ أحرف) واستخدمي إيميل صحيح إذا حطيتيه.",
+                ar: "\u064a\u0631\u062c\u0649 \u0643\u062a\u0627\u0628\u0629 \u0631\u0633\u0627\u0644\u0629 (5 \u0623\u062d\u0631\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644) \u0648\u0625\u064a\u0645\u064a\u0644 \u0635\u062d\u064a\u062d \u0625\u0630\u0627 \u0648\u062c\u062f.",
               })}
             </motion.p>
           )}
