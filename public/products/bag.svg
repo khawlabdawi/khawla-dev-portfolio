@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" font-family="Consolas, monospace">
+<rect width="800" height="1000" fill="#060A12"/>
+<circle cx="400" cy="470" r="320" fill="#1E73B3" opacity="0.15"/>
+<path d="M320 250 Q400 140 480 250" fill="none" stroke="#3D8DD0" stroke-width="28"/>
+<rect x="190" y="240" width="420" height="560" rx="110" fill="#1F2937" stroke="#3D8DD0" stroke-width="6"/>
+<rect x="245" y="530" width="310" height="210" rx="40" fill="#111827"/>
+<path d="M270 580 H530" stroke="#649FC8" stroke-width="8"/>
+<text x="400" y="440" font-size="90" fill="#8BB8D8" text-anchor="middle">&gt;_</text>
+<text x="400" y="930" font-size="34" fill="#8BB8D8" text-anchor="middle">khawla_dev</text>
+</svg>
