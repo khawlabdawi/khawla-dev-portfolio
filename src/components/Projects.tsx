@@ -1,4 +1,4 @@
-// src/components/Projects.tsx
+﻿// src/components/Projects.tsx
 
 "use client";
 
@@ -48,7 +48,7 @@ export default function Projects() {
         className="mx-auto mb-14 max-w-2xl text-center"
       >
         <span className="inline-block px-4 py-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 text-brand-400 text-xs font-mono mb-4">
-          {t({ en: "05 — Projects", ar: "٠٥ — المشاريع" })}
+          {t({ en: "Projects", ar: "\u0627\u0644\u0645\u0634\u0627\u0631\u064a\u0639" })}
         </span>
         <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
           {t({
@@ -182,8 +182,7 @@ export default function Projects() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.35, delay: i * 0.05 }}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 
-                         bg-white/[0.03] hover:border-brand-500/40 hover:-translate-y-1
+              className="group relative overflow-hidden rounded-2xl border border-brand-500/30 bg-gradient-to-b from-brand-500/10 to-transparent hover:border-brand-400 hover:shadow-[0_0_30px_rgba(30,115,179,0.35)] hover:-translate-y-1
                          transition-all duration-300"
             >
               {/* الصورة */}
@@ -197,7 +196,7 @@ export default function Projects() {
                 />
 
                 {/* Overlay مع روابط */}
-                <div className="absolute inset-0 flex items-center justify-center gap-3 bg-ink-950/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+                <div className="absolute inset-0 flex items-end justify-center gap-3 pb-3 transition-opacity duration-300 lg:items-center lg:pb-0 lg:bg-ink-950/70 lg:opacity-0 lg:backdrop-blur-sm lg:group-hover:opacity-100">
                   <a
                     href={project.liveUrl}
                     target="_blank"

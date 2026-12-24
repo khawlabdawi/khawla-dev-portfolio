@@ -198,7 +198,7 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.45, delay: i * 0.08 }}
-              className="group relative flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition-colors duration-300 hover:border-brand-500/40 hover:bg-white/[0.05]"
+              className="group relative flex flex-col rounded-2xl border border-brand-500/30 bg-gradient-to-b from-brand-500/10 to-transparent p-7 transition-all duration-300 hover:border-brand-400 hover:shadow-[0_0_30px_rgba(30,115,179,0.35)]"
             >
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10">
                 <service.icon className="h-5 w-5 text-brand-400" />
@@ -234,7 +234,7 @@ export default function Services() {
               )}
 
               <Link
-                href="/contact"
+                href={`/contact?item=${encodeURIComponent(content.title)}`}
                 className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-brand-400 transition-all duration-200 group-hover:gap-2.5 group-hover:text-brand-300"
               >
                 {t({ en: "Request a quote", ar: "\u0627\u0637\u0644\u0628 \u0639\u0631\u0636 \u0633\u0639\u0631" })}
@@ -266,7 +266,7 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+                className="rounded-2xl border border-brand-500/30 bg-gradient-to-b from-brand-500/10 to-transparent p-6"
               >
                 <div className="mb-3 flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500/10">
