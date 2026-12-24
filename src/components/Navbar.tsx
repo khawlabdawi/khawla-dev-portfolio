@@ -106,6 +106,7 @@ export default function Navbar() {
           </ul>
 
           {/* زر تبديل اللغة */}
+          <Link href="/shop" data-id="shop-cta" className="ml-2 hidden rounded-full bg-brand-500 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-600 xl:block">{t({ en: "Shop Now", ar: "\u062a\u0633\u0648\u0642 \u0627\u0644\u0622\u0646" })}</Link>
           <button
             onClick={toggleLang}
             aria-label="Toggle language"

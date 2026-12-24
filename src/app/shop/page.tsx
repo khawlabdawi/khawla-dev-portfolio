@@ -1,134 +1,111 @@
 ﻿"use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { ArrowUpRight, Search } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import { useLanguage } from "@/context/LanguageContext";
+import { products } from "@/data/products";
 
-type Text = { en: string; ar: string };
-type Product = { name: Text; description: Text; price: Text; image?: string };
-
-const soon: Text = { en: "Coming soon", ar: "\u0642\u0631\u064a\u0628\u0627\u064b" };
-
-const products: Product[] = [
-  {
-    name: { en: "Git Mouse Pad", ar: "\u0645\u0627\u0648\u0633 \u0628\u0627\u062f \u0627\u0644\u0623\u0648\u0627\u0645\u0631" },
-    description: { en: "Large desk pad with daily Git commands.", ar: "\u0645\u0633\u0627\u062d\u0629 \u0643\u0628\u064a\u0631\u0629 \u0648\u0623\u0648\u0627\u0645\u0631 Git \u062f\u0627\u064a\u0645\u0627\u064b \u0642\u062f\u0627\u0645\u0643." },
-    price: soon,
-    image: "/products/mousepad.svg",
-  },
-  {
-    name: { en: "Developer Stickers", ar: "\u0633\u062a\u064a\u0643\u0631\u0627\u062a \u0627\u0644\u0645\u0628\u0631\u0645\u062c\u064a\u0646" },
-    description: { en: "Make your laptop speak your language.", ar: "\u062e\u0644\u064a \u0644\u0627\u0628\u062a\u0648\u0628\u0643 \u064a\u062d\u0643\u064a \u0628\u0644\u063a\u062a\u0643." },
-    price: soon,
-    image: "/products/stickers.svg",
-  },
-  {
-    name: { en: "Code Planner", ar: "\u062f\u0641\u062a\u0631 \u062a\u062e\u0637\u064a\u0637 \u0627\u0644\u0643\u0648\u062f" },
-    description: { en: "Sketch screens and tables before you code.", ar: "\u0627\u0631\u0633\u0645 \u0627\u0644\u0648\u0627\u062c\u0647\u0627\u062a \u0648\u0627\u0644\u062c\u062f\u0627\u0648\u0644 \u0642\u0628\u0644 \u0645\u0627 \u062a\u0643\u062a\u0628 \u0627\u0644\u0643\u0648\u062f." },
-    price: soon,
-    image: "/products/notebook.svg",
-  },
-  {
-    name: { en: "Developer Backpack", ar: "\u0634\u0646\u062a\u0627\u064a\u0629 \u0627\u0644\u0645\u0628\u0631\u0645\u062c" },
-    description: { en: "A tidy place for your laptop and cables. Pre-launch design.", ar: "\u0645\u0643\u0627\u0646 \u0645\u0631\u062a\u0628 \u0644\u0644\u0627\u0628\u062a\u0648\u0628 \u0648\u0627\u0644\u0643\u0627\u0628\u0644\u0627\u062a. \u062a\u0635\u0645\u064a\u0645 \u0642\u0628\u0644 \u0627\u0644\u0625\u0637\u0644\u0627\u0642." },
-    price: soon,
-    image: "/products/bag.svg",
-  },
+const CATEGORIES = [
+  { id: "all", en: "All products", ar: "\u0643\u0644 \u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a", items: [] as string[] },
+  { id: "desk", en: "Workspace", ar: "\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644", items: ["mousepad", "planner"] },
+  { id: "gear", en: "Accessories", ar: "\u0627\u0644\u0625\u0643\u0633\u0633\u0648\u0627\u0631\u0627\u062a", items: ["stickers", "backpack"] },
 ];
 
 export default function ShopPage() {
   const { t } = useLanguage();
+  const [search, setSearch] = useState("");
+  const [active, setActive] = useState("all");
 
-  const features = [
-    { title: t({ en: "Made for your day", ar: "\u0645\u0635\u0645\u0645\u0629 \u0644\u064a\u0648\u0645\u0643" }), text: t({ en: "Ideas born from study and coding routines.", ar: "\u0623\u0641\u0643\u0627\u0631 \u0645\u0646 \u0642\u0644\u0628 \u064a\u0648\u0645 \u0627\u0644\u062f\u0631\u0627\u0633\u0629 \u0648\u0627\u0644\u0628\u0631\u0645\u062c\u0629." }) },
-    { title: t({ en: "Calm and tidy", ar: "\u0647\u062f\u0648\u0621 \u0648\u062a\u0631\u062a\u064a\u0628" }), text: t({ en: "Clean design with a place for what matters.", ar: "\u062a\u0635\u0645\u064a\u0645 \u0628\u0633\u064a\u0637 \u0628\u064a\u0639\u0637\u064a \u0643\u0644 \u0634\u064a \u0645\u0647\u0645 \u0645\u0643\u0627\u0646\u0647." }) },
-    { title: t({ en: "Direct contact", ar: "\u062a\u0648\u0627\u0635\u0644 \u0645\u0628\u0627\u0634\u0631" }), text: t({ en: "You talk to the designer herself.", ar: "\u0628\u062a\u062d\u0643\u064a \u0645\u0639 \u0627\u0644\u0645\u0635\u0645\u0645\u0629 \u0646\u0641\u0633\u0647\u0627." }) },
-  ];
-
-  const steps = [
-    t({ en: "Choose your product", ar: "\u0627\u062e\u062a\u0627\u0631 \u0645\u0646\u062a\u062c\u0643" }),
-    t({ en: "Send a pre-order request", ar: "\u0627\u0628\u0639\u062a \u0637\u0644\u0628 \u0645\u0633\u0628\u0642" }),
-    t({ en: "We confirm the details with you", ar: "\u0645\u0646\u0623\u0643\u062f \u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644 \u0645\u0639\u0643" }),
-  ];
+  const category = CATEGORIES.find((c) => c.id === active);
+  const query = search.trim().toLowerCase();
+  const list = products.filter(
+    (p) =>
+      (active === "all" || category?.items.includes(p.id)) &&
+      [p.name.en, p.name.ar, p.description.en, p.description.ar].join(" ").toLowerCase().includes(query)
+  );
 
   return (
     <PageLayout>
-      <section className="relative overflow-hidden px-6 pb-16 pt-32 text-center">
-        <div className="pointer-events-none absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-brand-500/20 blur-3xl" />
-        <div className="relative mx-auto max-w-3xl">
-          <p className="text-sm font-medium tracking-widest text-accent-300" dir="ltr">
-            khawla_dev brand
-          </p>
+      <section className="relative overflow-hidden border-b border-white/10 px-6 pb-16 pt-32">
+        <div className="pointer-events-none absolute -top-32 end-0 h-96 w-96 rounded-full bg-brand-500/25 blur-3xl" />
+        <div className="relative mx-auto max-w-6xl">
+          <p className="text-xs font-semibold tracking-widest text-accent-300" dir="ltr">khawla_dev brand</p>
           <h1 className="mt-4 text-4xl font-bold leading-tight text-white md:text-6xl">
-            {t({ en: "Gear that keeps up with your ideas", ar: "\u0639\u062f\u0651\u0629 \u0628\u062a\u0644\u062d\u0642 \u0623\u0641\u0643\u0627\u0631\u0643" })}
+            {t({ en: "Smart products.", ar: "\u0645\u0646\u062a\u062c\u0627\u062a \u0630\u0643\u064a\u0629." })}
+            <span className="block text-brand-400">{t({ en: "Designed with care.", ar: "\u0645\u0635\u0645\u0645\u0629 \u0628\u0639\u0646\u0627\u064a\u0629." })}</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-white/70">
-            {t({ en: "Designed by a software engineer, for developers and students who like things in order.", ar: "\u0645\u0646 \u062a\u0635\u0645\u064a\u0645 \u0645\u0647\u0646\u062f\u0633\u0629 \u0645\u0639\u0644\u0648\u0645\u0627\u062a\u064a\u0629\u060c \u0644\u0644\u0645\u0628\u0631\u0645\u062c\u064a\u0646 \u0648\u0627\u0644\u0637\u0644\u0627\u0628 \u064a\u0644\u064a \u0628\u064a\u062d\u0628\u0648\u0627 \u0643\u0644 \u0634\u064a \u0645\u0631\u062a\u0628." })}
+          <p className="mt-6 max-w-xl leading-8 text-white/60">
+            {t({ en: "Gear for developers and students. Pre-order now.", ar: "\u0645\u0646\u062a\u062c\u0627\u062a \u0644\u0644\u0645\u0628\u0631\u0645\u062c\u064a\u0646 \u0648\u0627\u0644\u0637\u0644\u0627\u0628. \u0627\u0637\u0644\u0628 \u0645\u0633\u0628\u0642\u0627\u064b." })}
           </p>
-          <a href="#products" className="mt-8 inline-block rounded-full bg-brand-500 px-8 py-3 font-semibold text-white transition hover:scale-105">
-            {t({ en: "See the products", ar: "\u0634\u0648\u0641 \u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a" })}
-          </a>
         </div>
       </section>
 
-      <section className="mx-auto grid w-full max-w-6xl gap-4 px-6 md:grid-cols-3">
-        {features.map((feature) => (
-          <div key={feature.title} className="rounded-2xl border border-white/10 p-6">
-            <h3 className="font-semibold text-white">{feature.title}</h3>
-            <p className="mt-2 text-sm leading-7 text-white/60">{feature.text}</p>
-          </div>
-        ))}
-      </section>
+      <section className="mx-auto w-full max-w-6xl px-6 py-12">
+        <div className="relative">
+          <Search className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/40" />
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={t({ en: "Search products...", ar: "\u0627\u0628\u062d\u062b \u0639\u0646 \u0645\u0646\u062a\u062c..." })}
+            className="w-full rounded-xl border border-white/10 bg-white/5 py-4 pe-4 ps-12 text-white outline-none placeholder:text-white/30 focus:border-brand-400"
+          />
+        </div>
 
-      <section id="products" className="mx-auto w-full max-w-6xl scroll-mt-24 px-6 py-24">
-        <h2 className="text-center text-3xl font-bold text-white">
-          {t({ en: "The collection", ar: "\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629" })}
-        </h2>
-        <div className="mt-12 flex flex-wrap justify-center gap-8">
-          {products.map((product, index) => (
-            <article key={index} className="group flex w-full max-w-sm flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-2 hover:border-brand-400/50">
-              <div className="flex aspect-[4/5] items-center justify-center overflow-hidden bg-white/5">
-                {product.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={product.image} alt={t(product.name)} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                ) : (
-                  <span className="text-sm text-white/40">
-                    {t({ en: "Image soon", ar: "\u0627\u0644\u0635\u0648\u0631\u0629 \u0642\u0631\u064a\u0628\u0627\u064b" })}
-                  </span>
-                )}
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-xl font-semibold text-white">{t(product.name)}</h3>
-                <p className="mt-2 flex-1 leading-7 text-white/60">{t(product.description)}</p>
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                  <span className="text-lg font-bold text-white">{t(product.price)}</span>
-                  <Link href={`/contact?item=${encodeURIComponent(t(product.name))}`} className="rounded-full bg-brand-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-brand-600">
-                    {t({ en: "Pre-order", ar: "\u0627\u0637\u0644\u0628 \u0645\u0633\u0628\u0642\u0627\u064b" })}
+        <div className="mt-8 grid gap-8 lg:grid-cols-[220px_1fr]">
+          <aside className="h-fit rounded-2xl border border-white/10 bg-white/5 p-4">
+            <div className="flex flex-wrap gap-2 lg:flex-col">
+              {CATEGORIES.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => setActive(c.id)}
+                  className={`rounded-xl px-4 py-3 text-start text-sm ${active === c.id ? "bg-brand-500 text-white" : "text-white/60 hover:bg-white/5 hover:text-white"}`}
+                >
+                  {t({ en: c.en, ar: c.ar })}
+                </button>
+              ))}
+            </div>
+            <Link href="/contact" className="mt-4 flex items-center gap-2 border-t border-white/10 pt-4 text-sm text-accent-200 hover:text-white">
+              {t({ en: "Need something custom?", ar: "\u0628\u062f\u0643 \u0634\u064a \u0645\u062e\u0635\u0635\u061f" })}
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </aside>
+
+          <div>
+            {list.length === 0 && (
+              <p className="rounded-2xl border border-dashed border-white/10 py-20 text-center text-white/60">
+                {t({ en: "No products found", ar: "\u0645\u0627 \u0644\u0642\u064a\u0646\u0627 \u0645\u0646\u062a\u062c\u0627\u062a" })}
+              </p>
+            )}
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {list.map((p) => (
+                <article key={p.id} className="group flex flex-col overflow-hidden rounded-2xl border border-brand-500/30 bg-gradient-to-b from-brand-500/10 to-transparent transition duration-300 hover:-translate-y-1 hover:border-brand-400 hover:shadow-[0_0_30px_rgba(30,115,179,0.35)]">
+                  <Link href={`/shop/${p.id}`} className="block overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {p.image && <img src={p.image} alt={t(p.name)} className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105" />}
                   </Link>
-                </div>
-              </div>
-            </article>
-          ))}
+                  <div className="flex flex-1 flex-col p-5">
+                    <h2 className="font-semibold text-white">{t(p.name)}</h2>
+                    <p className="mt-2 flex-1 text-sm leading-6 text-white/60">{t(p.description)}</p>
+                    <p className="mt-4 font-bold text-white">{t(p.price)}</p>
+                    <div className="mt-4 flex gap-2">
+                      <Link href={`/contact?item=${encodeURIComponent(t(p.name))}`} className="flex-1 rounded-lg bg-brand-500 py-2 text-center text-sm font-semibold text-white hover:bg-brand-600">
+                        {t({ en: "Pre-order", ar: "\u0627\u0637\u0644\u0628 \u0645\u0633\u0628\u0642\u0627\u064b" })}
+                      </Link>
+                      <Link href={`/shop/${p.id}`} aria-label={t(p.name)} className="rounded-lg border border-brand-500/40 px-3 py-2 text-accent-200 hover:bg-brand-500/20">
+                        <ArrowUpRight className="h-5 w-5" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-4xl px-6 pb-24 text-center">
-        <h2 className="text-3xl font-bold text-white">
-          {t({ en: "How to order", ar: "\u0643\u064a\u0641 \u0628\u062a\u0637\u0644\u0628\u061f" })}
-        </h2>
-        <ol className="mt-10 grid gap-4 md:grid-cols-3">
-          {steps.map((step, index) => (
-            <li key={step} className="rounded-2xl bg-white/5 p-6">
-              <span className="text-3xl font-bold text-accent-300">{index + 1}</span>
-              <p className="mt-3 text-white/80">{step}</p>
-            </li>
-          ))}
-        </ol>
-        <Link href="/contact" className="mt-12 inline-block rounded-full border border-white/20 px-8 py-3 text-white transition hover:bg-white/10">
-          {t({ en: "Have a question? Contact me", ar: "\u0639\u0646\u062f\u0643 \u0633\u0624\u0627\u0644\u061f \u0631\u0627\u0633\u0644\u0646\u064a" })}
-        </Link>
       </section>
     </PageLayout>
   );
 }
-
