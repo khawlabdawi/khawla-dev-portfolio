@@ -1,4 +1,4 @@
-// src/components/About.tsx
+﻿// src/components/About.tsx
 
 "use client";
 
@@ -79,7 +79,7 @@ export default function About() {
         className="mx-auto mb-16 max-w-2xl text-center"
       >
         <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          {t({ en: "About me", ar: "من أنا" })}
+          {t({ en: "About Us", ar: "\u0645\u0646 \u0646\u062d\u0646" })}
         </h2>
       </motion.div>
 

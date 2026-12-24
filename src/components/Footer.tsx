@@ -1,4 +1,4 @@
-// src/components/Footer.tsx
+﻿// src/components/Footer.tsx
 
 "use client";
 
@@ -45,7 +45,7 @@ const SOCIALS = {
 
 const QUICK_LINKS = [
   { href: "/", en: "Home", ar: "الرئيسية" },
-  { href: "/about", en: "About", ar: "من أنا" },
+  { href: "/about", en: "About Us", ar: "\u0645\u0646 \u0646\u062d\u0646" },
   { href: "/services", en: "Services", ar: "خدماتي" },
   { href: "/skills", en: "Skills", ar: "مهاراتي" },
   { href: "/projects", en: "Projects", ar: "أعمالي" },

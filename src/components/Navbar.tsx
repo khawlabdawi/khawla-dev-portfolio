@@ -15,7 +15,7 @@ import { useLanguage } from "@/context/LanguageContext";
 // ─────────────────────────────────────────────
 const NAV_LINKS = [
   { href: "/", en: "Home", ar: "الرئيسية" },
-  { href: "/about", en: "About", ar: "من أنا" },
+  { href: "/about", en: "About Us", ar: "\u0645\u0646 \u0646\u062d\u0646" },
   { href: "/services", en: "Services", ar: "الخدمات" },
   { href: "/shop", en: "Shop", ar: "\u0627\u0644\u0645\u062a\u062c\u0631" },
   { href: "/skills", en: "Skills", ar: "المهارات" },

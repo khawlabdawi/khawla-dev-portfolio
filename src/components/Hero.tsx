@@ -1,118 +1,52 @@
-// src/components/Hero.tsx
+﻿"use client";
 
-"use client";
-
+import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-ink-900"
-    >
-      {/* خلفية بتدرج لوني */}
-      <div className="absolute inset-0 bg-gradient-to-br from-brand-500/20 via-ink-900 to-ink-950" />
+    <section id="home" className="relative flex min-h-[85vh] items-center overflow-hidden bg-ink-900">
+      <div className="absolute inset-0 bg-gradient-to-br from-brand-600/30 via-ink-900 to-ink-950" />
+      <div className="absolute right-10 top-1/4 h-96 w-96 rounded-full bg-brand-500/30 blur-3xl" />
 
-      {/* نقاط زخرفية */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-brand-500 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent-300 rounded-full blur-3xl" />
-      </div>
-
-      {/* المحتوى */}
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-20 text-center">
-        {/* اللوغو */}
-        <div className="mb-8 flex justify-center">
-          <div className="relative">
-            <div className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-brand-500 to-accent-300 p-1">
-              <div className="w-full h-full rounded-full bg-ink-900 flex items-center justify-center overflow-hidden">
-                <img
-                  src="/logo.png"
-                  alt="Khawla Dev Logo"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-            <div className="absolute inset-0 rounded-full bg-brand-500/20 blur-xl -z-10" />
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-16 pt-32 lg:grid-cols-2">
+        <div className="text-center lg:text-start">
+          <div className="mx-auto mb-6 h-1 w-12 rounded bg-brand-400 lg:mx-0" />
+          <h1 className="text-5xl font-bold leading-tight text-white md:text-7xl">
+            {t({ en: "Build Smarter.", ar: "\u0627\u0628\u0646\u064a \u0628\u0630\u0643\u0627\u0621." })}
+            <span className="block text-brand-400">
+              {t({ en: "Live Better.", ar: "\u0648\u0639\u064a\u0634 \u0623\u0641\u0636\u0644." })}
+            </span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-md text-lg leading-8 text-gray-300 lg:mx-0">
+            {t({
+              en: "khawla_dev: tech services and smart products, by a fullstack software engineer.",
+              ar: "khawla_dev: \u062e\u062f\u0645\u0627\u062a \u062a\u0642\u0646\u064a\u0629 \u0648\u0645\u0646\u062a\u062c\u0627\u062a \u0630\u0643\u064a\u0629\u060c \u0645\u0646 \u0645\u0647\u0646\u062f\u0633\u0629 \u0628\u0631\u0645\u062c\u064a\u0627\u062a Fullstack.",
+            })}
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
+            <Link href="/shop" className="rounded-xl bg-brand-500 px-7 py-3 font-medium text-white transition hover:scale-105 hover:bg-brand-600">
+              {t({ en: "Explore Products", ar: "\u062a\u0635\u0641\u062d \u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a" })}
+            </Link>
+            <Link href="/services" className="rounded-xl border border-white/30 px-7 py-3 font-medium text-white transition hover:bg-white/10">
+              {t({ en: "Our Services", ar: "\u062e\u062f\u0645\u0627\u062a\u0646\u0627" })}
+            </Link>
           </div>
         </div>
 
-        {/* التحية */}
-        <p className="text-accent-300 font-mono text-sm md:text-base mb-4">
-          {t({ en: "Hello, I'm", ar: "مرحباً، أنا" })}
-        </p>
-
-        {/* الاسم */}
-        <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">
-          {t({ en: "Khawla", ar: "خولة" })}
-          <span className="text-brand-500">.</span>
-        </h1>
-
-        {/* التخصص */}
-        <h2 className="text-xl md:text-3xl font-semibold text-gray-100 mb-6">
-          {t({
-            en: "Fullstack Software Engineer",
-            ar: "مهندسة برمجيات Fullstack",
-          })}
-        </h2>
-
-        {/* الجملة التعريفية */}
-        <p className="text-base md:text-lg text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-          {t({
-            en: "I build complete web applications from idea to deployment.",
-            ar: "أبني تطبيقات ويب كاملة من الفكرة للنشر.",
-          })}
-        </p>
-
-        {/* الأزرار */}
-        <div className="flex flex-wrap gap-4 justify-center mb-12">
-          <a
-            href="#contact"
-            className="px-8 py-3 rounded-full bg-brand-500 hover:bg-brand-400 text-white font-medium transition-all hover:scale-105"
-          >
-            {t({ en: "Contact Me", ar: "تواصل معي" })}
-          </a>
-          <a
-            href="#projects"
-            className="px-8 py-3 rounded-full border-2 border-brand-500 text-brand-500 hover:bg-brand-500 hover:text-white font-medium transition-all hover:scale-105"
-          >
-            {t({ en: "View My Work", ar: "شاهد أعمالي" })}
-          </a>
-        </div>
-
-        {/* روابط التواصل */}
-        <div className="flex gap-6 justify-center text-gray-400">
-          <a
-            href="https://github.com/khawlabdawi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-brand-500 transition-colors"
-          >
-            GitHub
-          </a>
-          <a
-            href="https://linkedin.com/in/khawla-dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-brand-500 transition-colors"
-          >
-            LinkedIn
-          </a>
-          <a
-            href="mailto:khawlabd1212@gmail.com"
-            className="hover:text-brand-500 transition-colors"
-          >
-            Email
-          </a>
-        </div>
-      </div>
-
-      {/* مؤشر التمرير للأسفل */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 rounded-full border-2 border-brand-500/50 flex items-start justify-center p-2">
-          <div className="w-1 h-2 bg-brand-500 rounded-full" />
+        <div className="flex flex-col items-center">
+          <div className="flex h-96 w-64 rotate-3 flex-col items-center justify-center gap-6 rounded-3xl border-2 border-accent-200/60 bg-white/5 shadow-[0_0_80px_rgba(61,141,208,0.55)] backdrop-blur">
+            <img src="/logo.png" alt="khawla_dev" className="h-28 w-28 rounded-full object-cover" />
+            <p className="text-xl font-semibold text-white" dir="ltr">khawla_dev</p>
+            <svg viewBox="0 0 24 24" className="h-12 w-12 text-accent-200" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M5 10a3 3 0 0 1 0 4M9 8a6 6 0 0 1 0 8M13 6a9 9 0 0 1 0 12M17 4a12 12 0 0 1 0 16" /></svg>
+            <p className="text-sm text-accent-200" dir="ltr">Tap &middot; Connect</p>
+          </div>
+          <div className="mt-4 h-3 w-72 rounded-full bg-brand-400 shadow-[0_0_50px_rgba(61,141,208,0.9)]" />
+          <p className="mt-4 text-sm text-white/50">
+            {t({ en: "Smart NFC products, coming soon", ar: "\u0645\u0646\u062a\u062c\u0627\u062a NFC \u0627\u0644\u0630\u0643\u064a\u0629 \u0642\u0631\u064a\u0628\u0627\u064b" })}
+          </p>
         </div>
       </div>
     </section>

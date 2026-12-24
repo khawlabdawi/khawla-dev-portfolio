@@ -1,4 +1,4 @@
-// src/components/About.tsx
+﻿// src/components/About.tsx
 
 "use client";
 
@@ -79,7 +79,7 @@ export default function About() {
         className="mx-auto mb-16 max-w-2xl text-center"
       >
         <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          {t({ en: "About me", ar: "من أنا" })}
+          {t({ en: "About Us", ar: "\u0645\u0646 \u0646\u062d\u0646" })}
         </h2>
       </motion.div>
 
@@ -104,8 +104,8 @@ export default function About() {
             className="max-w-xl text-white/70 leading-relaxed"
           >
             {t({
-              en: "I'm a fullstack engineer with 3 years of experience across both frontend and backend — building interfaces with React and Next.js, and the logic, APIs and databases behind them with PHP and Laravel.",
-              ar: "أنا مهندسة برمجيات Fullstack بخبرة 3 سنوات في الواجهات الأمامية والخلفية — أبني الواجهات باستخدام React و Next.js، والمنطق البرمجي والـ APIs وقواعد البيانات باستخدام PHP و Laravel.",
+              en: "khawla_dev is a brand founded by Khawla, a fullstack engineer with 3 years of experience. We offer tech services and are preparing products for developers and students, with the same care for detail.",
+              ar: "khawla_dev \u0628\u0631\u0627\u0646\u062f \u0623\u0633\u0633\u062a\u0647 \u062e\u0648\u0644\u0629\u060c \u0645\u0647\u0646\u062f\u0633\u0629 \u0645\u0639\u0644\u0648\u0645\u0627\u062a\u064a\u0629 Fullstack \u0628\u062e\u0628\u0631\u0629 3 \u0633\u0646\u0648\u0627\u062a. \u0645\u0646\u0642\u062f\u0645 \u062e\u062f\u0645\u0627\u062a \u062a\u0642\u0646\u064a\u0629\u060c \u0648\u0645\u0646\u062d\u0636\u0651\u0631 \u0645\u0646\u062a\u062c\u0627\u062a \u0644\u0644\u0645\u0628\u0631\u0645\u062c\u064a\u0646 \u0648\u0627\u0644\u0637\u0644\u0627\u0628\u060c \u0628\u0646\u0641\u0633 \u0627\u0644\u0627\u0647\u062a\u0645\u0627\u0645 \u0628\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644.",
             })}
           </motion.p>
 
